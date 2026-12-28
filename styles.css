@@ -903,3 +903,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .has-mega:focus-within .mega{display:none}
   .has-mega.open .mega{display:block}
 }
+
+/* ---------- Festive (seasonal) ---------- */
+/* Santa hat perched on the end of the wordmark, header and footer alike. */
+.logo-text b{position:relative}
+.logo-text b::after{
+  content:"";position:absolute;right:-6px;top:-12px;
+  width:27px;height:22.5px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2040%27%3E%3Cg%20transform%3D%27rotate%28-6%2024%2022%29%27%3E%3Cpath%20d%3D%27M8%2027%20Q12%203%2030%204%20Q44%205%2040%2015%20Q36%2022%2031%2027%20Z%27%20fill%3D%27%23D32F2F%27%20stroke%3D%27rgba%280%2C0%2C0%2C0.10%29%27%20stroke-width%3D%270.8%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%2723.5%27%20width%3D%2738%27%20height%3D%2712%27%20rx%3D%276%27%20fill%3D%27%23ffffff%27%20stroke%3D%27rgba%280%2C0%2C0%2C0.13%29%27%20stroke-width%3D%270.9%27%2F%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2711%27%20r%3D%276.5%27%20fill%3D%27%23ffffff%27%20stroke%3D%27rgba%280%2C0%2C0%2C0.13%29%27%20stroke-width%3D%270.9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat center/contain;
+}
+@media(max-width:900px){.logo-text b::after{width:22px;height:18.3px;right:-5px;top:-10px}}
+
+/* Drifting stars over the homepage hero only. Canvas is painted by main.js;
+   pointer-events:none keeps the hero buttons clickable. */
+.hero-snow{position:absolute;inset:0;z-index:2;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.hero-snow{display:none}}
